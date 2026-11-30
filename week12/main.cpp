@@ -57,10 +57,26 @@ public:
         // TODO 1: std::ofstream으로 filename 파일을 열고,
         //         다음 형식으로 영수증을 파일에 저장하세요.
         //
+
+
+        
         //         Receipt for Mina
         //         Americano x 2 = 9000 won
         //         Latte x 1 = 5000 won
         //         Final total: 14000 won
+
+          file << "Receipt for " << customerName << "\n";
+        
+    for (const Order& order : orders) {
+        file << order.item.name << " x " << order.quantity
+             << " = " << order.item.price * order.quantity
+             << " won\n"
+
+             file << "Final total: " << getTotal() << " won\n";
+
+        
+
+        
     }
 
 private:
@@ -147,9 +163,17 @@ int main() {
 void printSavedReceipt(const std::string& filename) {
     // TODO 2: std::ifstream으로 filename 파일을 열고,
     //         std::getline()으로 한 줄씩 읽어 화면에 출력하세요.
-    //
+    //std::ifstream file(filename);
     // TODO 3: 파일을 열지 못한 경우에는 저장된 영수증이 없다는 안내 메시지를 출력하세요.
     //         프로그램을 종료하지 않고 이후 주문이 계속 진행되어야 합니다.
+     std::cout << "No saved receipt.\n";
+        return;
+    }
+
+    std::string line;
+
+    while (std::getline(file, line)) {
+        std::cout << line << "\n";
 }
 
 void printMenu(const std::vector<MenuItem>& menu) {
